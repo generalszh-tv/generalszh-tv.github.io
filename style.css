@@ -68,5 +68,6 @@ nav a:hover{color:var(--acc)}
 .l-btn{background:#252a30;color:var(--mut);border:1px solid var(--brd);padding:5px 8px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;transition:.15s}
 .l-btn:hover{color:#fff;border-color:var(--acc)}
 .l-btn.act{background:var(--acc);color:#fff;border-color:var(--acc)}
+.yel{color:#eab308!important;font-weight:700}
 
 
