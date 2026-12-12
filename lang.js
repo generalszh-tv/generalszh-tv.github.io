@@ -42,7 +42,6 @@ const dict = {
     "Ranking Points": "Ranking Points",
     "Favorite Faction": "Favorite Faction",
     "🏆 Trophies: 0": "🏆 Trophies: 0",
-    "🏆 Trophies: 1 (🥉 3rd Place — GZH Starter League S1)": "🏆 Trophies: 1 (🥉 3rd Place — GZH Starter League S1)",
     "Rating": "Rating",
     "Winrate": "Winrate",
     "Matches": "Matches",
@@ -120,7 +119,6 @@ const dict = {
     "Ranking Points": "Рейтинговые очки",
     "Favorite Faction": "Любимая фракция",
     "🏆 Trophies: 0": "🏆 Трофеи: 0",
-    "🏆 Trophies: 1 (🥉 3rd Place — GZH Starter League S1)": "🏆 Трофеи: 1 (🥉 3-е место — GZH Starter League S1)",
     "Rating": "Рейтинг",
     "Winrate": "Винрейт",
     "Matches": "Матчи",
@@ -177,3 +175,6 @@ function setLang(lang) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('gzh_lang') || 'en';
+  setLang(saved);
+});
