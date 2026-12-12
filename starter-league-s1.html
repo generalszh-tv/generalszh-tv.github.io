@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GZH Starter League Season 1 — GZHTV.org</title>
+<title>GZH Starter League Season 1 — Generals Zero Hour TV</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
 <div class="hl">
 <a href="index.html" class="logo"><img src="favicon.jpg" alt="">Generals Zero Hour <span>TV</span></a>
-<nav><a href="index.html">News</a><a href="index.html#matches">Matches</a><a href="events.html">Events</a><a href="ranking.html">Ranking</a></nav>
+<nav><a href="news.html">News</a><a href="matches.html">Matches</a><a href="events.html">Events</a><a href="ranking.html">Ranking</a></nav>
 </div>
 <div class="soc"><div class="lang-sw"><button class="l-btn" data-lang="en" onclick="setLang('en')">EN</button><button class="l-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div><a href="#" class="sb tg">Telegram</a><a href="#" class="sb ds">Discord</a></div>
 </header>
@@ -26,7 +26,6 @@
 <p style="color:var(--mut)">Command & Conquer: Generals Zero Hour • Prize pool: 100 RUB • 4 Participants</p>
 </div>
 
-<!-- ТУРНИРНАЯ СЕТКА -->
 <div class="ph">⚔️ Tournament Bracket</div>
 <div class="br-grid">
 <div class="br-col">
@@ -41,8 +40,8 @@
 <div>
 <div class="br-title">Semifinal #2</div>
 <div class="b-match">
-<a href="ahotik.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>AHOTIK</span></div><span class="pts">0</span></a>
-<a href="altf4.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>ALTf4</span></div><span class="pts">0</span></a>
+<a href="ahotik.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>AHOTIK</span></div><span class="win">5</span></a>
+<a href="altf4.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>ALTf4</span></div><span class="los">0</span></a>
 </div>
 </div>
 </div>
@@ -52,21 +51,20 @@
 <div class="br-title">🏆 Grand Final</div>
 <div class="b-match" style="border-color:var(--gld)">
 <a href="at0m.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>at0m</span></div><span class="pts">-</span></a>
-<div class="b-row" style="color:var(--mut)"><span>TBD (Winner SF #2)</span><span>-</span></div>
+<a href="ahotik.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>AHOTIK</span></div><span class="pts">-</span></a>
 </div>
 </div>
 
 <div>
 <div class="br-title">🥉 3rd Place Match</div>
 <div class="b-match">
-<a href="w1sp.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>w1sp</span></div><span class="pts">-</span></a>
-<div class="b-row" style="color:var(--mut)"><span>TBD (Loser SF #2)</span><span>-</span></div>
+<a href="w1sp.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>w1sp</span></div><span class="win">5</span></a>
+<a href="altf4.html" class="b-row"><div class="pl"><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span>ALTf4</span></div><span class="los">0</span></a>
 </div>
 </div>
 </div>
 </div>
 
-<!-- ПРИЗОВЫЕ МЕСТА -->
 <div class="ph">💰 Prize Distribution</div>
 <div class="p-grid">
 <div class="p-card" style="border-color:#eab308">
@@ -77,13 +75,13 @@
 <div class="r2" style="font-size:18px;font-weight:800;margin-bottom:4px">🥈 2nd Place</div>
 <div style="font-size:14px;color:var(--mut)">No prize</div>
 </div>
-<div class="p-card">
+<div class="p-card" style="border-color:#cd7f32">
 <div class="r3" style="font-size:18px;font-weight:800;margin-bottom:4px">🥉 3rd Place</div>
-<div style="font-size:14px;color:var(--mut)">No prize</div>
+<div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:2px">w1sp</div>
+<div style="font-size:12px;color:var(--mut)">No prize</div>
 </div>
 </div>
 
-<!-- УЧАСТНИКИ -->
 <div class="ph">👥 Participants</div>
 <div class="u-grid">
 <a href="ahotik.html" class="u-card">
