@@ -178,3 +178,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const saved = localStorage.getItem('gzh_lang') || 'en';
   setLang(saved);
 });
+(function initNewYear() {
+  const logo = document.querySelector('.logo');
+  if (logo) {
+    const tree = document.createElement('span');
+    tree.className = 'xmas-tree';
+    tree.textContent = '🎄';
+    tree.title = 'Happy New Year!';
+    logo.appendChild(tree);
+  }
+  const box = document.createElement('div');
+  box.className = 'snow-box';
+  document.body.appendChild(box);
+  for (let i = 0; i < 45; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    const size = (Math.random() * 4 + 2) + 'px';
+    f.style.width = size;
+    f.style.height = size;
+    f.style.left = (Math.random() * 100) + 'vw';
+    f.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2);
+    f.style.animationDuration = (Math.random() * 6 + 5) + 's';
+    f.style.animationDelay = (Math.random() * 5) + 's';
+    box.appendChild(f);
+  }
+})();
