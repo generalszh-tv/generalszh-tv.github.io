@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,81 +19,74 @@
 
 <div class="wrap">
 <a href="index.html" class="bb">← Back to home</a>
+
 <div class="pnl">
-<div class="ph">🏆 Full Player Ranking — Generals Zero Hour TV</div>
+<div class="ph" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<span>🏆 Full Player Ranking — Generals Zero Hour TV</span>
+<div style="display:flex;gap:6px">
+<button class="l-btn act" id="btnPts" onclick="sortRank('points')">By Points</button>
+<button class="l-btn" id="btnRat" onclick="sortRank('rating')">By Rating</button>
+<button class="l-btn" id="btnWin" onclick="sortRank('winrate')">By Winrate</button>
+</div>
+</div>
+<div id="rankContainer"></div>
+</div>
+</div>
 
-<a href="at0m.html" class="ri clk">
-<div class="pl">
-<span class="rn r1">#1</span>
-<span style="display:inline-block;min-width:26px"></span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>at0m</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="win">5</b></span><span>Winrate: <b class="win">100%</b></span><span>Points: <b style="color:var(--gld)">10 pts</b></span></div>
-</a>
+<script>
+const playersData = {
+  at0m: { name: 'at0m', url: 'at0m.html', arrow: '', aCls: '', rat: '5', rCls: 'win', win: '100%', wCls: 'win', pts: '20 pts' },
+  ahotik: { name: 'AHOTIK', url: 'ahotik.html', arrow: '▲1', aCls: 'win', rat: '2.5', rCls: 'yel', win: '50%', wCls: 'yel', pts: '10 pts' },
+  w1sp: { name: 'w1sp', url: 'w1sp.html', arrow: '▲1', aCls: 'win', rat: '3', rCls: 'yel', win: '50%', wCls: 'yel', pts: '10 pts' },
+  loki4: { name: 'loki4', url: 'loki4.html', arrow: '▼2', aCls: 'red', rat: '0', rCls: 'red', win: '0%', wCls: 'red', pts: '0 pts' },
+  milan83: { name: 'milan83', url: 'milan83.html', arrow: '▲1', aCls: 'win', rat: '0', rCls: 'red', win: '0%', wCls: 'red', pts: '0 pts' },
+  forvard99: { name: 'Forvard99', url: 'forvard99.html', arrow: '▲1', aCls: 'win', rat: '0', rCls: 'red', win: '0%', wCls: 'red', pts: '0 pts' },
+  altf4: { name: 'ALTf4', url: 'altf4.html', arrow: '▼2', aCls: 'red', rat: '0', rCls: 'red', win: '0%', wCls: 'red', pts: '0 pts' }
+};
 
-<a href="ahotik.html" class="ri clk">
-<div class="pl">
-<span class="rn r2">#2</span>
-<span class="win" style="font-size:11px;min-width:26px">▲1</span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>AHOTIK</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="win">5</b></span><span>Winrate: <b class="win">100%</b></span><span>Points: <b style="color:var(--gld)">10 pts</b></span></div>
-</a>
+const orders = {
+  points: ['at0m', 'ahotik', 'w1sp', 'loki4', 'milan83', 'forvard99', 'altf4'],
+  rating: ['at0m', 'w1sp', 'ahotik', 'loki4', 'milan83', 'forvard99', 'altf4'],
+  winrate: ['at0m', 'ahotik', 'w1sp', 'loki4', 'milan83', 'forvard99', 'altf4']
+};
 
-<a href="w1sp.html" class="ri clk">
-<div class="pl">
-<span class="rn r3">#3</span>
-<span class="win" style="font-size:11px;min-width:26px">▲1</span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>w1sp</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="yel">3</b></span><span>Winrate: <b class="yel">50%</b></span><span>Points: <b style="color:var(--gld)">10 pts</b></span></div>
-</a>
+function sortRank(mode) {
+  document.getElementById('btnPts').classList.toggle('act', mode === 'points');
+  document.getElementById('btnRat').classList.toggle('act', mode === 'rating');
+  document.getElementById('btnWin').classList.toggle('act', mode === 'winrate');
 
-<a href="loki4.html" class="ri clk">
-<div class="pl">
-<span class="rn rw">#4</span>
-<span class="red" style="font-size:11px;min-width:26px">▼2</span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>loki4</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="red">0</b></span><span>Winrate: <b class="red">0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div>
-</a>
+  const isRu = (localStorage.getItem('gzh_lang') || 'en') === 'ru';
+  const lblR = isRu ? 'Рейтинг:' : 'Rating:';
+  const lblW = isRu ? 'Винрейт:' : 'Winrate:';
+  const lblP = isRu ? 'Очки:' : 'Points:';
 
-<a href="milan83.html" class="ri clk">
-<div class="pl">
-<span class="rn rw">#5</span>
-<span class="win" style="font-size:11px;min-width:26px">▲1</span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>milan83</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="red">0</b></span><span>Winrate: <b class="red">0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div>
-</a>
+  const html = orders[mode].map((id, idx) => {
+    const p = playersData[id];
+    const num = idx + 1;
+    const rColor = num === 1 ? 'r1' : (num === 2 ? 'r2' : (num === 3 ? 'r3' : 'rw'));
+    const arrowHtml = p.arrow
+      ? `<span class="${p.aCls}" style="font-size:11px;min-width:26px">${p.arrow}</span>`
+      : `<span style="display:inline-block;min-width:26px"></span>`;
+    return `<a href="${p.url}" class="ri clk">
+      <div class="pl">
+        <span class="rn ${rColor}">#${num}</span>
+        ${arrowHtml}
+        <svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
+        <strong>${p.name}</strong>
+      </div>
+      <div class="rmeta">
+        <span>${lblR} <b class="${p.rCls}">${p.rat}</b></span>
+        <span>${lblW} <b class="${p.wCls}">${p.win}</b></span>
+        <span>${lblP} <b style="color:var(--gld)">${p.pts}</b></span>
+      </div>
+    </a>`;
+  }).join('');
 
-<a href="forvard99.html" class="ri clk">
-<div class="pl">
-<span class="rn rw">#6</span>
-<span class="win" style="font-size:11px;min-width:26px">▲1</span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>Forvard99</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="red">0</b></span><span>Winrate: <b class="red">0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div>
-</a>
+  document.getElementById('rankContainer').innerHTML = html;
+}
 
-<a href="altf4.html" class="ri clk">
-<div class="pl">
-<span class="rn rw">#7</span>
-<span class="red" style="font-size:11px;min-width:26px">▼2</span>
-<svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg>
-<strong>ALTf4</strong>
-</div>
-<div class="rmeta"><span>Rating: <b class="red">0</b></span><span>Winrate: <b class="red">0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div>
-</a>
-
-</div>
-</div>
+sortRank('points');
+</script>
 <script src="lang.js"></script>
 </body>
 </html>
